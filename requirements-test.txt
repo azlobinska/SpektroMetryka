@@ -1,0 +1,6 @@
+# Zależności potrzebne wyłącznie testom, nie samemu programowi.
+# `pypdf` czyta gotowy raport PDF i sprawdza, czy wydrukowane liczby są
+# tymi, które policzono (test_reporting.py). Bez niego ten jeden test
+# mówi „POMINIETO” i nie przechodzi po cichu — reszta zestawu działa
+# bez zmian.
+pypdf>=5.0

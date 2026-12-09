@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+
+# Wyniki budowania wersji dla użytkownika końcowego
+build/
+dist/
+*.egg-info/
+
+# Archiwum pomiarów — baza użytkownika, zmieniana przy każdym zapisie.
+# Do przenoszenia między stanowiskami służy eksport ZIP z okna archiwum.
+archive/*.db
+
+# Srodowisko budowania wersji dystrybucyjnej (246 MB, odtwarzalne skryptem)
+.venv-build/
+
+# Gotowy instalator i archiwum - artefakty, nie zrodla
+dist_installer/
+*.zip
+
+# Kopie zapasowe z edycji
+*.bak
+
+# Ustawienia Claude Code - zawieraja lokalne sciezki
+.claude/
+prtscr*.PNG
+prtscr*.png

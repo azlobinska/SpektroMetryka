@@ -1,0 +1,4 @@
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.8
+colour-science>=0.4.7

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spektrometryka"
+# Wersja pochodzi z pakietu, żeby numer w raporcie i w zainstalowanej
+# aplikacji nie mogły się rozjechać
+dynamic = ["version"]
+description = "Batch analyzer for spectrophotometer TXT exports"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+  "colour-science>=0.4.7",
+]
+
+[project.optional-dependencies]
+# Tylko dla testów. `pypdf` służy sprawdzeniu treści gotowego raportu PDF;
+# program go nie importuje, a test bez niego pomija się z komunikatem.
+test = [
+  "pypdf>=5.0",
+]
+
+[project.scripts]
+spektrometryka = "spektrometryka.cli:main"
+spektrometryka-gui = "spektrometryka.gui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+version = {attr = "spektrometryka.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
