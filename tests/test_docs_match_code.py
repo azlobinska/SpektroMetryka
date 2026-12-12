@@ -21,7 +21,10 @@ sys.path.insert(0, str(KORZEN / "src"))
 
 from spektrometryka.analysis import CCT_MAX_K, CCT_MIN_K, _DUV_LIMIT  # noqa: E402
 
-README = KORZEN / "README.md"
+# Szczegolowa dokumentacja po polsku: README.md w korzeniu jest krotkim
+# opisem po angielsku, a wszystkie liczby, ktore tu sprawdzamy, opisane sa
+# w dokumentacji technicznej.
+README = KORZEN / "docs" / "README.pl.md"
 # Instrukcja wysyłana promotorowi leży obok folderu z programem. Gdy ktoś
 # skopiuje sam program, testy mają działać dalej — brak pliku to nie usterka.
 INSTRUKCJA = KORZEN.parent.parent.parent / "03 wysyłka promotor" / "SpektroMetryka-Instrukcja.html"

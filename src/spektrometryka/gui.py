@@ -384,10 +384,12 @@ def _katalog_danych() -> Path:
     """Gdzie trzymać archiwum pomiarów.
 
     Zainstalowany program startuje z katalogiem roboczym ustawionym na folder
-    instalacji, a ten leży w „Program Files" i zwykły użytkownik nie może tam
-    pisać — próba założenia `archive` kończyła się odmową dostępu, zanim okno
-    zdążyło się pojawić. Uruchomiony z własnego folderu (z rozpakowanego
-    archiwum albo ze źródeł) pisze obok siebie, tak jak wcześniej.
+    instalacji. Gdy da się w nim pisać — tak jest przy instalacji na pulpicie —
+    baza powstaje obok programu. Gdy nie, bo program trafił na przykład do
+    „Program Files", próba założenia `archive` kończyłaby się odmową dostępu,
+    zanim okno zdążyłoby się pojawić, więc baza idzie do profilu użytkownika.
+    Uruchomiony z własnego folderu (z rozpakowanego archiwum albo ze źródeł)
+    pisze obok siebie.
     """
     biezacy = Path.cwd()
     if _katalog_zapisywalny(biezacy):
